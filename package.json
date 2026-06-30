@@ -1,0 +1,22 @@
+{
+  "name": "chatgpt-book-mcp-monorepo",
+  "version": "1.0.0",
+  "description": "ChatGPT MCP Book Connector Monorepo",
+  "private": true,
+  "workspaces": [
+    "mcp-server",
+    "react-ui"
+  ],
+  "scripts": {
+    "dev:server": "npm run dev --workspace=mcp-server",
+    "dev:ui": "npm run dev --workspace=react-ui",
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:ui\"",
+    "build:server": "npm run build --workspace=mcp-server",
+    "build:ui": "npm run build --workspace=react-ui",
+    "build": "npm run build:server && npm run build:ui",
+    "test-tool": "npm run test-tool --workspace=mcp-server --"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
